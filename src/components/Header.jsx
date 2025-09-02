@@ -3,7 +3,7 @@ import { useCart } from "../context/CartContext";
 import { useState } from "react";
 
 const Header = () => {
-  const { cart } = useCart();
+  const { cart, removeFromCart, clearCart } = useCart();
   const itemCount = cart.reduce((acc, item) => acc + item.qty, 0);
   const total = cart
     .reduce((acc, item) => acc + item.qty * item.price, 0)
@@ -50,6 +50,13 @@ const Header = () => {
                               {item.qty} x {item.price}
                             </p>
                           </div>
+
+                          <button
+                            className="text-sm text-red-500 hover:underline"
+                            onClick={() => removeFromCart(item.id)}
+                          >
+                            Remove
+                          </button>
                         </li>
                       );
                     })}
@@ -59,6 +66,13 @@ const Header = () => {
                     <span>Total:</span>
                     <span>${total}</span>
                   </div>
+
+                  <button
+                    className="mt-3 w-full bg-red-500 text-white py-1 rounded transition hover:bg-red-600 cursor-pointer"
+                    onClick={clearCart}
+                  >
+                    Clear Cart
+                  </button>
                 </>
               )}
             </div>
